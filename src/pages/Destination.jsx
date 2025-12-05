@@ -23,7 +23,7 @@ export default function Destination(){
                     {destinations.map((item , id) => (
                         <li
                             key={id}
-                            className={`cursor-pointer pb-2 ${ planet.name === item.name ? "border-b-2 border-white text-white" : " "} `}
+                            className={`cursor-pointer pb-2 ${ planet.name === item.name ? "border-b-2 border-white text-white" : " "}  text-blue-300 text-preset-8 font-Barlow-Condensed uppercase`}
                             onClick={()=> setPlanet(item)}
                         >
                         {item.name}
