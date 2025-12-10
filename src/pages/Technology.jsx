@@ -7,7 +7,7 @@ export default function Technology(){
 
     const [ space, setSpace] = useState(technology[0]);
     return (
-        <div className="bg-[url(/assets/technology/background-technology-mobile.jpg)] bg-cover bg-no-repeat min-h-screen">
+        <div className="bg-[url(/assets/technology/background-technology-mobile.jpg)] bg-cover bg-no-repeat min-h-screen pb-20">
             <Navbar/>
             <div className="mb-10">
                 <div className="flex justify-center items-center">
