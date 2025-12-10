@@ -35,8 +35,8 @@ export default function Destination(){
                         
                     </ul>
                 </div>
-                <div className='flex flex-col items-center gap-0'>
-                    <h1 className='text-white text-preset-2 font-Belle-fair uppercase'>{planet.name}</h1>
+                <div className='flex flex-col items-center gap-0 max-w-[410px]'>
+                    <h1 className='text-white text-[90px] font-Belle-fair uppercase'>{planet.name}</h1>
                     <p className='text-center font-Barlow-Condensed text-[15px] text-blue-300 px-2'>{planet.description}</p>
                 </div>
 
