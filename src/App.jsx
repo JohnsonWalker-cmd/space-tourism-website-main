@@ -1,4 +1,4 @@
-import Navbar from './components/Navbar'
+
 import { Routes, Route } from 'react-router-dom'
 
 import Destination from './pages/Destination'
@@ -8,8 +8,7 @@ import Home from './pages/Home'
 
 export default function App(){
     return (
-        <div className="bg-[url(/public/assets/home/background-home-mobile.jpg)] bg-cover bg-no-repeat min-h-screen">
-            <Navbar/>
+        <div>
             <Routes>
                 <Route path='/' element={<Home />}/>
                 <Route path='/destination' element={<Destination />}/>

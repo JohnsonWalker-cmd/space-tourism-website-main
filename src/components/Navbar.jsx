@@ -7,7 +7,7 @@ export default function Navbar(){
     const [ showNav, setShowNav ] = useState(false);
 
     return (
-        <>
+        <div className='bg-transparent'>
             <nav className='flex justify-between items-center px-4 py-6 z-20'>
                 <div>
                     <img
@@ -42,7 +42,7 @@ export default function Navbar(){
                     </div>
                 )
             }
-        </>
+        </div>
 
 
       
