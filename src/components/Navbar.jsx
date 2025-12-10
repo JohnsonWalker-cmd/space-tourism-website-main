@@ -1,5 +1,5 @@
-import Logo from '/public/assets/shared/logo.svg'
-import Menu from '/public/assets/shared/icon-hamburger.svg'
+import Logo from '/assets/shared/logo.svg'
+import Menu from '/assets/shared/icon-hamburger.svg'
 import { Link } from 'react-router-dom'
 import { useState } from 'react'
 
@@ -9,12 +9,12 @@ export default function Navbar(){
     return (
         <div className='bg-transparent'>
             <nav className='flex justify-between items-center px-4 py-6 z-20'>
-                <div>
+                <Link to='/'>
                     <img
                         src={Logo}
                         alt='Tourism logo'
                     />
-                </div>
+                </Link>
                 <div
                     onClick={() => setShowNav(!showNav)}
                 >
