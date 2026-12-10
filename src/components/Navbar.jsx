@@ -1,51 +1,62 @@
-import Logo from '/assets/shared/logo.svg'
-import Menu from '/assets/shared/icon-hamburger.svg'
-import { Link } from 'react-router-dom'
 import { useState } from 'react'
+import { Link, NavLink } from 'react-router-dom'
 
-export default function Navbar(){
-    const [ showNav, setShowNav ] = useState(false);
+const links = [
+  { to: '/', number: '00', label: 'HOME' },
+  { to: '/destination', number: '01', label: 'DESTINATION' },
+  { to: '/crew', number: '02', label: 'CREW' },
+  { to: '/technology', number: '03', label: 'TECHNOLOGY' },
+]
 
-    return (
-        <div className='bg-transparent'>
-            <nav className='flex justify-between items-center px-4 py-6 z-20'>
-                <Link to='/'>
-                    <img
-                        src={Logo}
-                        alt='Tourism logo'
-                    />
-                </Link>
-                <div
-                    onClick={() => setShowNav(!showNav)}
-                >
-                    <img
-                        src={Menu}
-                        alt='Harmburger menu'
-                    />
-                </div>
-            </nav>
-            {/** mobile nav */}
-            {
-                showNav && (
-                    <div className=' w-64 z-30 fixed right-0 h-screen top-0 flex flex-col gap-6 p-6 bg-blue-900'>
-                        <section className='text-left' onClick={()=> setShowNav(!showNav)}>
-                            <i className="fa-solid fa-xmark text-blue-300"></i>
-                        </section>
-                        <nav>
-                            <ul className='flex flex-col gap-12'>
-                                <li><Link to="/" className='text-white text-preset-8' onClick={()=> setShowNav(!showNav)}><span className='text-blue'>00</span> HOME</Link></li>
-                                <li><Link to="/destination" className='text-white text-preset-8' onClick={()=> setShowNav(!showNav)}><span>01</span> DESTINATION</Link></li>
-                                <li><Link to="/crew" className='text-white text-preset-8' onClick={()=> setShowNav(!showNav)}><span>02</span> CREW</Link></li>
-                                <li><Link to="/technology" className='text-white text-preset-8' onClick={()=> setShowNav(!showNav)}><span>03</span> TECHNOLOGY</Link></li>
-                            </ul>
-                        </nav>
-                    </div>
-                )
-            }
-        </div>
+export default function Navbar() {
+  const [showNav, setShowNav] = useState(false)
 
+  const closeMenu = () => setShowNav(false)
 
-      
-    )
-      
+  return (
+    <header className="relative z-40 flex items-center justify-between px-6 py-6 md:pl-10 lg:pt-12">
+      <Link to="/" aria-label="Space tourism home" onClick={closeMenu}>
+        <img src="/assets/shared/logo.svg" alt="" className="h-10 w-10" />
+      </Link>
+
+      <button
+        type="button"
+        className="z-50 rounded p-2 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:hidden"
+        aria-label={showNav ? 'Close navigation menu' : 'Open navigation menu'}
+        aria-expanded={showNav}
+        aria-controls="primary-navigation"
+        onClick={() => setShowNav((open) => !open)}
+      >
+        <img
+          src={showNav ? '/assets/shared/icon-close.svg' : '/assets/shared/icon-hamburger.svg'}
+          alt=""
+          className="h-5 w-5"
+        />
+      </button>
+
+      <nav
+        id="primary-navigation"
+        aria-label="Main navigation"
+        className={`fixed right-0 top-0 h-screen w-64 bg-blue-900/95 px-8 pt-28 backdrop-blur-xl transition-transform duration-300 md:static md:h-auto md:w-auto md:translate-x-0 md:bg-white/5 md:px-12 md:py-8 md:pt-8 md:backdrop-blur-lg ${showNav ? 'translate-x-0' : 'translate-x-full md:translate-x-0'}`}
+      >
+        <ul className="flex flex-col gap-8 md:flex-row md:gap-10">
+          {links.map(({ to, number, label }) => (
+            <li key={to}>
+              <NavLink
+                to={to}
+                end={to === '/'}
+                onClick={closeMenu}
+                className={({ isActive }) =>
+                  `block border-b-2 py-2 text-sm tracking-widest text-white transition-colors hover:border-white/60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white md:py-0 md:pb-8 ${isActive ? 'border-white' : 'border-transparent'}`
+                }
+              >
+                <span className="mr-2 font-bold">{number}</span>
+                {label}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+  )
 }
