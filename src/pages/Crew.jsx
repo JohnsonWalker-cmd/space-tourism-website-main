@@ -1,10 +1,17 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Navbar from '../components/Navbar'
 import data from '../starter-code/data.json'
 
 export default function Crew() {
   const crew = data.crew
   const [member, setMember] = useState(crew[0])
+
+  useEffect(() => {
+    crew.forEach((item) => {
+      const image = new Image()
+      image.src = item.images.webp || item.images.png
+    })
+  }, [crew])
 
   return (
     <main className="min-h-screen bg-[url('/assets/crew/background-crew-mobile.jpg')] bg-cover bg-center bg-no-repeat md:bg-[url('/assets/crew/background-crew-tablet.jpg')] lg:bg-[url('/assets/crew/background-crew-desktop.jpg')]">
@@ -37,7 +44,11 @@ export default function Crew() {
 
           <div className="order-1 flex h-72 items-end justify-center border-b border-white/20 md:h-[500px] lg:order-2 lg:h-[600px] lg:border-0">
             <img
-              src={member.images.png}
+              src={member.images.webp || member.images.png}
+              onError={(event) => {
+                event.currentTarget.onerror = null
+                event.currentTarget.src = member.images.png
+              }}
               alt={member.name}
               className="max-h-full max-w-full object-contain"
             />
