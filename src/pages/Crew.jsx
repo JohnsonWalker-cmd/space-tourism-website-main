@@ -45,6 +45,10 @@ export default function Crew() {
           <div className="order-1 flex h-72 items-end justify-center border-b border-white/20 md:h-[500px] lg:order-2 lg:h-[600px] lg:border-0">
             <img
               src={member.images.webp || member.images.png}
+              onError={(event) => {
+                event.currentTarget.onerror = null
+                event.currentTarget.src = member.images.png
+              }}
               alt={member.name}
               className="max-h-full max-w-full object-contain"
             />
