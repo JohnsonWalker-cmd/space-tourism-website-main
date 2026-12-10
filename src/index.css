@@ -1,25 +1,27 @@
-@import 'tailwindcss' ;
+@import 'tailwindcss';
 
 @theme {
-    --font-Belle-fair : "Bellefair", serif;
-    --font-Barlow-Condensed : "Barlow Condensed", sans-serif;
-    --color-blue-900 : #0B0D17;
-    --color-blue-300 : #D0D6F9;
-    --text-preset-1 : 140px;
-    --text-preset-2 : 100px;
-    --text-preset-3 :56px;
-    --text-preset-4 : 32px;
-    --text-preset-5 : 28px;
-    --text-preset-6: 28px;
-    --text-preset-7 :14px;
-    --text-preset-8 : 16px;
-    --text-preset-9 : 18px;
+  --font-Belle-fair: "Bellefair", serif;
+  --font-Barlow-Condensed: "Barlow Condensed", sans-serif;
+  --color-blue-900: #0B0D17;
+  --color-blue-300: #D0D6F9;
+  --text-preset-1: 140px;
+  --text-preset-2: 100px;
+  --text-preset-3: 56px;
+  --text-preset-4: 32px;
+  --text-preset-5: 28px;
+  --text-preset-6: 28px;
+  --text-preset-7: 14px;
+  --text-preset-8: 16px;
+  --text-preset-9: 18px;
 }
+
 @keyframes fadeIn {
   from {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -28,4 +30,15 @@
 
 .animate-fadeIn {
   animation: fadeIn 0.5s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
