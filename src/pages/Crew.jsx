@@ -1,46 +1,49 @@
-import data from '../starter-code/data.json'
 import { useState } from 'react'
-import Navbar from '../components/Navbar';
+import Navbar from '../components/Navbar'
+import data from '../starter-code/data.json'
 
-export default function Crew(){
-    const crew = data.crew;
-    const [ member , setMember] = useState(crew[0]);
+export default function Crew() {
+  const crew = data.crew
+  const [member, setMember] = useState(crew[0])
 
+  return (
+    <main className="min-h-screen bg-[url('/assets/crew/background-crew-mobile.jpg')] bg-cover bg-center bg-no-repeat md:bg-[url('/assets/crew/background-crew-tablet.jpg')] lg:bg-[url('/assets/crew/background-crew-desktop.jpg')]">
+      <Navbar />
+      <div className="mx-auto flex max-w-6xl flex-col px-6 pb-8 lg:px-12">
+        <h1 className="font-Barlow-Condensed text-preset-8 tracking-widest text-white">
+          <span className="mr-4 font-bold text-white/50">02</span>
+          MEET YOUR CREW
+        </h1>
 
-    return (
-        <div className='bg-[url(/assets/crew/background-crew-mobile.jpg)] bg-cover bg-no-repeat min-h-screen'>
-            <Navbar/>
-            <div className='pb-10'>
-                <section className='flex items-center justify-center gap-6'>
-                    <span className='text-preset-8 font-Barlow-Condensed text-white font-bold'>02</span>
-                    <h3 className='text-preset-8 font-Barlow-Condensed text-white uppercase tracking-[15%]'>Meet your crew</h3>
-                </section>
-                <section className='flex flex-col items-center justify-center mt-10 font-Belle-fair min-h-[200px] transition-opacity duration-500'>
-                    <h2 className='text-white mb-2 text-preset-9 font-Belle-fair uppercase opacity-0 animate-fadeIn'>{member.role}</h2>
-                    <p className='text-white mb-6 text-[24px] uppercase opacity-0 animate-fadeIn' style={{animationDelay: '100ms'}}>{member.name}</p>
-                    <p className='font-Barlow-Condensed text-preset-9 text-blue-300 text-center px-6 opacity-0 animate-fadeIn' style={{animationDelay: '200ms'}}>{member.bio}</p>
-                </section>
-                <section className='flex items-center justify-center mt-10 mb-10'>
-                    {
-                        crew.map((item,id) => (
-                            <i 
-                            className={`fa-${member.name === item.name ? 'solid' : 'regular'} fa-circle cursor-pointer ${member.name === item.name ? 'text-white' : 'text-gray-500'} hover:text-gray-300 transition-all duration-300 h-4 w-4`} 
-                            key={id} 
-                            onClick={()=> setMember(item)}
-                            >
+        <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+          <section className="order-2 flex flex-col items-center text-center lg:order-1 lg:items-start lg:text-left">
+            <p className="font-Belle-fair text-preset-5 uppercase text-white/50">{member.role}</p>
+            <h2 className="mt-2 font-Belle-fair text-3xl uppercase text-white md:text-5xl">{member.name}</h2>
+            <p className="mt-6 max-w-lg font-Barlow-Condensed text-preset-9 leading-relaxed text-blue-300">{member.bio}</p>
 
-                            </i>
-                        ))
-                    }
-                </section>
-                <section className='flex flex-col items-center justify-center relative pb-8 h-[380px]'>
-                    <img
-                        src={member.images.png}
-                        className='max-h-[340px] w-auto object-contain relative z-10 animate-fadeIn'
-                    />
-                    <div className='absolute bottom-0 w-full h-20 bg-blue-900  blur-lg z-20'></div>
-                </section>
+            <div className="mt-8 flex gap-5" role="group" aria-label="Choose a crew member">
+              {crew.map((item) => (
+                <button
+                  key={item.name}
+                  type="button"
+                  aria-label={`View ${item.name}`}
+                  aria-pressed={member.name === item.name}
+                  onClick={() => setMember(item)}
+                  className={`h-4 w-4 rounded-full transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${member.name === item.name ? 'bg-white' : 'bg-white/30 hover:bg-white/60'}`}
+                />
+              ))}
             </div>
+          </section>
+
+          <div className="order-1 flex h-72 items-end justify-center border-b border-white/20 md:h-[500px] lg:order-2 lg:h-[600px] lg:border-0">
+            <img
+              src={member.images.png}
+              alt={member.name}
+              className="max-h-full max-w-full object-contain"
+            />
+          </div>
         </div>
-    )
+      </div>
+    </main>
+  )
 }
