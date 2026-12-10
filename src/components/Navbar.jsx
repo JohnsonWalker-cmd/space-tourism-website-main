@@ -37,7 +37,7 @@ export default function Navbar() {
       <nav
         id="primary-navigation"
         aria-label="Main navigation"
-        className={`fixed right-0 top-0 h-screen w-64 bg-blue-900/95 px-8 pt-28 backdrop-blur-xl transition-transform duration-300 md:static md:h-auto md:w-auto md:translate-x-0 md:bg-white/5 md:px-12 md:py-8 md:pt-8 md:backdrop-blur-lg ${showNav ? 'translate-x-0' : 'translate-x-full md:translate-x-0'}`}
+        className={`fixed right-0 top-0 h-screen w-64 bg-blue-900/95 px-8 pt-28 backdrop-blur-xl transition-transform duration-300 md:static md:h-auto md:w-auto md:translate-x-0 md:bg-white/5 md:px-12 md:py-8 md:pt-8 md:backdrop-blur-lg ${showNav ? 'visible translate-x-0' : 'invisible translate-x-full md:visible md:translate-x-0'}`}
       >
         <ul className="flex flex-col gap-8 md:flex-row md:gap-10">
           {links.map(({ to, number, label }) => (
