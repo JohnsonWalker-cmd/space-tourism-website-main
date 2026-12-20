@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react'
 import Navbar from '../components/Navbar'
 import data from '../starter-code/data.json'
 
+function crewImage({ images }) {
+  return images.webp || images.png
+}
+
 export default function Crew() {
   const crew = data.crew
   const [member, setMember] = useState(crew[0])
@@ -9,7 +13,7 @@ export default function Crew() {
   useEffect(() => {
     crew.forEach((item) => {
       const image = new Image()
-      image.src = item.images.webp || item.images.png
+      image.src = crewImage(item)
     })
   }, [crew])
 
@@ -44,7 +48,7 @@ export default function Crew() {
 
           <div className="order-1 flex h-72 items-end justify-center border-b border-white/20 md:h-[500px] lg:order-2 lg:h-[600px] lg:border-0">
             <img
-              src={member.images.webp || member.images.png}
+              src={crewImage(member)}
               onError={(event) => {
                 event.currentTarget.onerror = null
                 event.currentTarget.src = member.images.png
